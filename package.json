@@ -4,7 +4,23 @@
   "description": "MCP server exposing the Correctover G-Trusted Data Center: 42,163-server MCP census statistics and daily verdict feed. Independently verifiable agent-action evidence.",
   "license": "MIT",
   "type": "module",
-  "bin": {"g-trusted-mcp": "./index.js"},
-  "repository": {"type": "git", "url": "https://github.com/DSHCorrectover/g-trusted-mcp"},
-  "keywords": ["mcp", "model-context-protocol", "security", "census", "verdicts", "ai-agent"]
+  "bin": {
+    "g-trusted-mcp": "./index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DSHCorrectover/g-trusted-mcp"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "security",
+    "census",
+    "verdicts",
+    "ai-agent"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.23.0"
+  }
 }
