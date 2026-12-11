@@ -1,0 +1,13 @@
+# Smithery configuration
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      apiBase:
+        type: string
+        description: "Override data center API base (optional)"
+        default: "https://correctover-api.pages.dev"
+    required: []
+  commandFunction: |-
+    (config) => ({ command: 'node', args: ['index.js'], env: config.apiBase ? { GTRUSTED_API_BASE: config.apiBase } : {} })
