@@ -1,6 +1,7 @@
-name: pulsemcp-probe # v2
+name: pulsemcp-probe
 on:
-  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/pulsemcp-probe.yml']
 permissions:
   contents: write
 jobs:
