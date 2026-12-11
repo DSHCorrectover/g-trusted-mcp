@@ -1,0 +1,19 @@
+name: pulsemcp-probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: set -euo pipefail; mkdir -p probe
+      - name: fetch submit page
+        run: set -euo pipefail; curl -f -sS -m 30 -A "Mozilla/5.0" https://www.pulsemcp.com/submit -o probe/submit.html; test -s probe/submit.html
+      - name: fetch submit js chunks
+        run: set -euo pipefail; grep -o '/assets/[a-zA-Z0-9_-]*submit[a-zA-Z0-9_-]*\.js' probe/submit.html | sort -u | head -5 > probe/jslist.txt || true; test -s probe/jslist.txt; while read -r f; do curl -f -sS -m 30 "https://www.pulsemcp.com$f" -o "probe/$(basename $f)"; test -s "probe/$(basename $f)"; done < probe/jslist.txt
+      - name: extract api endpoints
+        run: set -euo pipefail; grep -rhoE '(https://www\.pulsemcp\.com)?/api/[a-zA-Z0-9_/-]+' probe/ | sort -u > probe/api-endpoints.txt || true; test -s probe/api-endpoints.txt
+      - name: commit results
+        run: set -euo pipefail; git config user.email "234114134@coze.email"; git config user.name "DSHCorrectover"; git add probe; git commit -m "probe: pulsemcp submit endpoints"; git push
