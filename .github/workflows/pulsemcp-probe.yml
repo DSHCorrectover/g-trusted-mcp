@@ -1,4 +1,4 @@
-name: pulsemcp-probe
+name: pulsemcp-probe # v2
 on:
   workflow_dispatch:
 permissions:
