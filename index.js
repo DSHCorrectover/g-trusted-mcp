@@ -5,10 +5,10 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 
 const BASE = process.env.GTRUSTED_API_BASE || "https://correctover-api.pages.dev";
-const server = new McpServer({ name: "g-trusted-mcp", version: "0.1.0" });
+const server = new McpServer({ name: "g-trusted-mcp", version: "0.1.2" });
 
 async function jget(path) {
-  const r = await fetch(BASE + path, { headers: { "User-Agent": "g-trusted-mcp" } });
+  const r = await fetch(BASE + path, { headers: { "User-Agent": "g-trusted-mcp", ...(process.env.GTRUSTED_API_KEY ? { "X-API-Key": process.env.GTRUSTED_API_KEY } : {}) } });
   if (!r.ok) throw new Error(`API ${r.status}`);
   return r.json();
 }
@@ -24,8 +24,11 @@ server.tool("latest_verdicts", "Today's verdict batch from the verdict factory (
   return { content: [{ type: "text", text: JSON.stringify({ batch_id: d.batch_id, updated_at: d.updated_at, count: entries.length, entries }, null, 2) }] };
 });
 
-server.tool("census_snapshot", "Frozen MCP registry census snapshot metadata (batches, SHA-256 pins, registration no. 202611240000004).", {}, async () => {
-  const d = await jget("/v1/factory/census");
+server.tool("census_snapshot", "Sample rows from the Correctover MCP registry census (42,163 servers, SHA-pinned snapshot 2026-11). Optional: category, q (text filter), limit (1-20, default 5). Requires an API key: set GTRUSTED_API_KEY (returns an error without it).", { category: z.string().max(40).optional(), q: z.string().max(80).optional(), limit: z.number().int().min(1).max(20).default(5) }, async ({ category, q, limit }) => {
+  const p = new URLSearchParams({ limit: String(limit) });
+  if (category) p.set("category", category);
+  if (q) p.set("q", q);
+  const d = await jget("/v1/factory/census?" + p.toString());
   return { content: [{ type: "text", text: JSON.stringify(d, null, 2) }] };
 });
 
