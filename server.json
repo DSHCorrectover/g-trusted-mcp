@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.DSHCorrectover/g-trusted-mcp",
+  "title": "G-Trusted Data Center MCP",
+  "description": "Read-only access to the Correctover G-Trusted Data Center: MCP registry census statistics and a daily frozen verdict batch. No API key needed for those tools; the census snapshot tool requires a key. MIT licensed.",
+  "repository": {
+    "url": "https://github.com/DSHCorrectover/g-trusted-mcp",
+    "source": "github"
+  },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "g-trusted-mcp",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
